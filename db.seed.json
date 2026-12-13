@@ -1,0 +1,253 @@
+{
+  "users": [
+    {
+      "id": "u1",
+      "name": "Demo User",
+      "email": "demo@trackboard.dev",
+      "password": "demo1234",
+      "role": "Project Manager",
+      "settings": {
+        "notifications": {
+          "task-created": true,
+          "task-completed": true,
+          "task-deleted": true
+        }
+      }
+    }
+  ],
+  "lists": [
+    {
+      "id": "backend",
+      "name": "Backend",
+      "color": "#7b68ee"
+    },
+    {
+      "id": "frontend",
+      "name": "Frontend",
+      "color": "#1090e0"
+    },
+    {
+      "id": "design",
+      "name": "Design",
+      "color": "#ee5e99"
+    },
+    {
+      "id": "qa",
+      "name": "QA",
+      "color": "#f8ae00"
+    },
+    {
+      "id": "devops",
+      "name": "DevOps",
+      "color": "#0f9d9f"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Design REST API for tasks",
+      "listId": "backend",
+      "status": "done",
+      "priority": "high",
+      "dueDate": "2026-12-03",
+      "createdAt": "2026-11-28T09:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "title": "Implement JWT authentication",
+      "listId": "backend",
+      "status": "in-progress",
+      "priority": "urgent",
+      "dueDate": "2026-12-12",
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "3",
+      "title": "Add pagination to task endpoints",
+      "listId": "backend",
+      "status": "todo",
+      "priority": "normal",
+      "dueDate": "2026-12-20",
+      "createdAt": "2026-12-04T09:00:00.000Z"
+    },
+    {
+      "id": "4",
+      "title": "Set up PostgreSQL migrations",
+      "listId": "backend",
+      "status": "done",
+      "priority": "high",
+      "dueDate": "2026-12-05",
+      "createdAt": "2026-11-29T09:00:00.000Z"
+    },
+    {
+      "id": "5",
+      "title": "Write integration tests for API",
+      "listId": "backend",
+      "status": "todo",
+      "priority": "normal",
+      "dueDate": "2026-12-23",
+      "createdAt": "2026-12-08T09:00:00.000Z"
+    },
+    {
+      "id": "6",
+      "title": "Build tasks list view",
+      "listId": "frontend",
+      "status": "in-progress",
+      "priority": "high",
+      "dueDate": "2026-12-16",
+      "createdAt": "2026-12-02T09:00:00.000Z"
+    },
+    {
+      "id": "7",
+      "title": "Implement login page",
+      "listId": "frontend",
+      "status": "done",
+      "priority": "high",
+      "dueDate": "2026-12-06",
+      "createdAt": "2026-11-30T09:00:00.000Z"
+    },
+    {
+      "id": "8",
+      "title": "Create dashboard charts",
+      "listId": "frontend",
+      "status": "todo",
+      "priority": "normal",
+      "dueDate": "2026-12-19",
+      "createdAt": "2026-12-05T09:00:00.000Z"
+    },
+    {
+      "id": "9",
+      "title": "Add notifications inbox",
+      "listId": "frontend",
+      "status": "todo",
+      "priority": "normal",
+      "dueDate": "2026-12-22",
+      "createdAt": "2026-12-06T09:00:00.000Z"
+    },
+    {
+      "id": "10",
+      "title": "Fix layout on small screens",
+      "listId": "frontend",
+      "status": "todo",
+      "priority": "low",
+      "dueDate": null,
+      "createdAt": "2026-12-09T09:00:00.000Z"
+    },
+    {
+      "id": "11",
+      "title": "Design system: colors and typography",
+      "listId": "design",
+      "status": "done",
+      "priority": "high",
+      "dueDate": "2026-12-02",
+      "createdAt": "2026-11-26T09:00:00.000Z"
+    },
+    {
+      "id": "12",
+      "title": "Wireframes for dashboard",
+      "listId": "design",
+      "status": "done",
+      "priority": "normal",
+      "dueDate": "2026-12-04",
+      "createdAt": "2026-11-27T09:00:00.000Z"
+    },
+    {
+      "id": "13",
+      "title": "Empty states illustrations",
+      "listId": "design",
+      "status": "todo",
+      "priority": "low",
+      "dueDate": "2026-12-27",
+      "createdAt": "2026-12-07T09:00:00.000Z"
+    },
+    {
+      "id": "14",
+      "title": "Review mobile layouts",
+      "listId": "design",
+      "status": "in-progress",
+      "priority": "normal",
+      "dueDate": "2026-12-15",
+      "createdAt": "2026-12-08T09:00:00.000Z"
+    },
+    {
+      "id": "15",
+      "title": "Write test plan for release 1.0",
+      "listId": "qa",
+      "status": "in-progress",
+      "priority": "high",
+      "dueDate": "2026-12-13",
+      "createdAt": "2026-12-03T09:00:00.000Z"
+    },
+    {
+      "id": "16",
+      "title": "Regression testing of tasks module",
+      "listId": "qa",
+      "status": "todo",
+      "priority": "high",
+      "dueDate": "2026-12-18",
+      "createdAt": "2026-12-09T09:00:00.000Z"
+    },
+    {
+      "id": "17",
+      "title": "Verify login error handling",
+      "listId": "qa",
+      "status": "todo",
+      "priority": "normal",
+      "dueDate": "2026-12-11",
+      "createdAt": "2026-12-05T09:00:00.000Z"
+    },
+    {
+      "id": "18",
+      "title": "Configure CI pipeline",
+      "listId": "devops",
+      "status": "done",
+      "priority": "urgent",
+      "dueDate": "2026-12-01",
+      "createdAt": "2026-11-25T09:00:00.000Z"
+    },
+    {
+      "id": "19",
+      "title": "Set up staging environment",
+      "listId": "devops",
+      "status": "in-progress",
+      "priority": "high",
+      "dueDate": "2026-12-14",
+      "createdAt": "2026-12-02T09:00:00.000Z"
+    },
+    {
+      "id": "20",
+      "title": "Add error monitoring",
+      "listId": "devops",
+      "status": "todo",
+      "priority": "normal",
+      "dueDate": "2026-12-29",
+      "createdAt": "2026-12-10T09:00:00.000Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "1",
+      "userId": "u1",
+      "type": "task-completed",
+      "message": "Task \"Implement login page\" was completed",
+      "read": true,
+      "createdAt": "2026-12-06T15:20:00.000Z"
+    },
+    {
+      "id": "2",
+      "userId": "u1",
+      "type": "task-created",
+      "message": "Task \"Fix layout on small screens\" was created in Frontend",
+      "read": false,
+      "createdAt": "2026-12-09T10:05:00.000Z"
+    },
+    {
+      "id": "3",
+      "userId": "u1",
+      "type": "task-created",
+      "message": "Task \"Add error monitoring\" was created in DevOps",
+      "read": false,
+      "createdAt": "2026-12-10T11:40:00.000Z"
+    }
+  ]
+}

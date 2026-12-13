@@ -4,10 +4,12 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "api": "node scripts/ensure-db.mjs && json-server db.json --port 3000",
+    "api:reset": "node scripts/ensure-db.mjs --reset",
+    "dev": "concurrently -k -n api,web -c blue,magenta \"npm:api\" \"npm:start\"",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test",
-    "api": "json-server db.json --port 3000"
+    "test": "ng test"
   },
   "private": true,
   "packageManager": "npm@11.20.0",
@@ -25,6 +27,7 @@
     "@angular/build": "^22.3.1",
     "@angular/cli": "^22.3.1",
     "@angular/compiler-cli": "^22.3.0",
+    "concurrently": "^10.1.0",
     "jsdom": "^31.0.0",
     "json-server": "^1.0.0-beta.15",
     "prettier": "^3.8.1",
