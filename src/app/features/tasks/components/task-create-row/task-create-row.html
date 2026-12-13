@@ -1,0 +1,29 @@
+@if (open()) {
+  <form class="create" [formGroup]="form" (ngSubmit)="submit()" (keydown.escape)="cancel()">
+    <input #titleInput class="input title" formControlName="title" placeholder="Task name" />
+
+    @if (listId() === null) {
+      <select class="input" formControlName="listId" aria-label="List">
+        @for (list of lists(); track list.id) {
+          <option [value]="list.id">{{ list.name }}</option>
+        }
+      </select>
+    }
+
+    <select class="input" formControlName="priority" aria-label="Priority">
+      @for (p of priorities; track p) {
+        <option [value]="p">{{ priorityMeta[p].label }}</option>
+      }
+    </select>
+
+    <input class="input" type="date" formControlName="dueDate" aria-label="Due date" />
+
+    <button type="button" class="btn" (click)="cancel()">Cancel</button>
+    <button type="submit" class="btn btn-primary" [disabled]="form.invalid">Save</button>
+  </form>
+} @else {
+  <button type="button" class="add" (click)="start()">
+    <app-icon name="plus" [size]="14" />
+    Add task
+  </button>
+}

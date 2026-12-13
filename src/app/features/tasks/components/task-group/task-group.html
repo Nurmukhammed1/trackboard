@@ -1,0 +1,38 @@
+<section class="group">
+  <header class="group-header">
+    <button type="button" class="toggle" (click)="collapsed.set(!collapsed())">
+      <app-icon [name]="collapsed() ? 'chevron-right' : 'chevron-down'" [size]="14" />
+    </button>
+    <span class="status-pill" [style.background]="meta().color">{{ meta().label }}</span>
+    <span class="count">{{ tasks().length }}</span>
+  </header>
+
+  @if (!collapsed()) {
+    <div class="columns" [class.with-list]="showList()">
+      <span class="col-name">Name</span>
+      @if (showList()) {
+        <span>List</span>
+      }
+      <span>Priority</span>
+      <span>Due date</span>
+      <span></span>
+    </div>
+
+    @for (task of tasks(); track task.id) {
+      <app-task-row
+        [task]="task"
+        [list]="listsById().get(task.listId)"
+        [showList]="showList()"
+        (statusClick)="statusClick.emit($event)"
+        (remove)="remove.emit($event)"
+      />
+    }
+
+    <app-task-create-row
+      [status]="status()"
+      [lists]="lists()"
+      [listId]="listId()"
+      (create)="create.emit($event)"
+    />
+  }
+</section>

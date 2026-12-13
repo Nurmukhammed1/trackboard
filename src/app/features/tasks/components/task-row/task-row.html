@@ -1,0 +1,49 @@
+<div class="row" [class.with-list]="showList()" [class.done]="task().status === 'done'">
+  <div class="name">
+    <button
+      type="button"
+      class="status"
+      [style.border-color]="statusMeta().color"
+      [style.background]="task().status === 'done' ? statusMeta().color : null"
+      [title]="statusMeta().label + ' - click to change status'"
+      (click)="statusClick.emit(task())"
+    >
+      @if (task().status === 'done') {
+        <app-icon name="check" [size]="10" />
+      } @else if (task().status === 'in-progress') {
+        <span class="half" [style.background]="statusMeta().color"></span>
+      }
+    </button>
+    <span class="title">{{ task().title }}</span>
+  </div>
+
+  @if (showList()) {
+    <div class="cell">
+      @if (list(); as list) {
+        <span class="list-chip">
+          <span class="list-color" [style.background]="list.color"></span>
+          {{ list.name }}
+        </span>
+      }
+    </div>
+  }
+
+  <div class="cell priority" [style.color]="priorityMeta().color">
+    <app-icon name="flag" [size]="14" />
+    <span class="priority-label">{{ priorityMeta().label }}</span>
+  </div>
+
+  <div class="cell" [class.overdue]="overdue()">
+    @if (task().dueDate; as due) {
+      {{ due | date: 'MMM d' }}
+    } @else {
+      <span class="empty">—</span>
+    }
+  </div>
+
+  <div class="cell actions">
+    <button type="button" class="delete" title="Delete task" (click)="remove.emit(task())">
+      <app-icon name="trash" [size]="14" />
+    </button>
+  </div>
+</div>

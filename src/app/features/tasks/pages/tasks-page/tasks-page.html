@@ -1,0 +1,55 @@
+<div class="tasks-layout">
+  <app-list-nav [lists]="store.listSummaries()" [totalCount]="store.tasks().length" />
+
+  <section class="tasks-main">
+    <header class="page-header">
+      <div class="heading">
+        <span class="muted">Tasks</span>
+        <span class="muted">/</span>
+        @if (store.selectedList(); as list) {
+          <span class="list-color" [style.background]="list.color"></span>
+          <h1>{{ list.name }}</h1>
+        } @else {
+          <h1>Everything</h1>
+        }
+      </div>
+      @if (store.status() === 'success') {
+        <span class="muted">{{ store.visibleTasks().length }} tasks</span>
+      }
+    </header>
+
+    <div class="page-body">
+      @switch (store.status()) {
+        @case ('loading') {
+          <app-loading-spinner label="Loading tasks..." />
+        }
+        @case ('error') {
+          <app-error-message [message]="store.error() ?? 'Unknown error'" (retry)="store.load()" />
+        }
+        @case ('success') {
+          @if (store.error(); as error) {
+            <div class="inline-error">
+              <app-error-message [message]="error" [retryable]="false" />
+            </div>
+          }
+
+          @if (store.selectedListId() && !store.selectedList()) {
+            <p class="muted">This list does not exist.</p>
+          } @else {
+            @for (group of store.groups(); track group.status) {
+              <app-task-group
+                [status]="group.status"
+                [tasks]="group.tasks"
+                [lists]="store.lists()"
+                [listId]="store.selectedListId()"
+                (create)="store.create($event)"
+                (statusClick)="advanceStatus($event)"
+                (remove)="store.remove($event)"
+              />
+            }
+          }
+        }
+      }
+    </div>
+  </section>
+</div>

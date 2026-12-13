@@ -3,30 +3,35 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { API_BASE_URL } from '../../../core/config/api.config';
-import { Task } from './task.model';
+import { Task, TaskList } from '../../../shared/models/task.model';
 
 /**
- * DATA ACCESS layer: only talks to the REST API.
- * No state, no business rules — just HTTP requests.
+ * DATA ACCESS layer of the tasks feature: only HTTP calls, no state and no rules.
+ * Provided in tasks.routes.ts, so it exists only inside this feature.
  */
 @Injectable()
 export class TasksApi {
   private readonly http = inject(HttpClient);
-  private readonly url = `${API_BASE_URL}/tasks`;
+  private readonly tasksUrl = `${API_BASE_URL}/tasks`;
+  private readonly listsUrl = `${API_BASE_URL}/lists`;
 
-  getAll(): Observable<Task[]> {
-    return this.http.get<Task[]>(this.url);
+  getLists(): Observable<TaskList[]> {
+    return this.http.get<TaskList[]>(this.listsUrl);
+  }
+
+  getTasks(): Observable<Task[]> {
+    return this.http.get<Task[]>(this.tasksUrl);
   }
 
   create(task: Omit<Task, 'id'>): Observable<Task> {
-    return this.http.post<Task>(this.url, task);
+    return this.http.post<Task>(this.tasksUrl, task);
   }
 
   update(id: string, changes: Partial<Task>): Observable<Task> {
-    return this.http.patch<Task>(`${this.url}/${id}`, changes);
+    return this.http.patch<Task>(`${this.tasksUrl}/${id}`, changes);
   }
 
   delete(id: string): Observable<void> {
-    return this.http.delete<void>(`${this.url}/${id}`);
+    return this.http.delete<void>(`${this.tasksUrl}/${id}`);
   }
 }

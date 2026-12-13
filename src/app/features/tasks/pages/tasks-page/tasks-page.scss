@@ -1,0 +1,26 @@
+.tasks-layout {
+  display: flex;
+  height: 100%;
+}
+
+.tasks-main {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.list-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.inline-error {
+  margin-bottom: 16px;
+}

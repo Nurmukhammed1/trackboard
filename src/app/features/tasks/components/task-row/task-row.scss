@@ -1,0 +1,113 @@
+@use '../task-grid' as grid;
+
+.row {
+  @include grid.columns;
+  min-height: 38px;
+  border-bottom: 1px solid var(--color-border);
+
+  &:hover {
+    background: var(--color-sidebar);
+
+    .delete {
+      opacity: 1;
+    }
+  }
+
+  &.done .title {
+    color: var(--color-muted);
+  }
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding-left: 8px;
+}
+
+.status {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 2px solid;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.half {
+  width: 100%;
+  height: 100%;
+  clip-path: inset(0 50% 0 0);
+}
+
+.title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-muted);
+}
+
+.list-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text);
+}
+
+.list-color {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.priority-label {
+  color: var(--color-text);
+}
+
+.overdue {
+  color: var(--color-danger);
+  font-weight: 600;
+}
+
+.empty {
+  color: var(--color-subtle);
+}
+
+.actions {
+  justify-content: center;
+}
+
+.delete {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+  opacity: 0;
+
+  &:hover {
+    background: var(--color-danger-soft);
+    color: var(--color-danger);
+  }
+
+  &:focus-visible {
+    opacity: 1;
+  }
+}

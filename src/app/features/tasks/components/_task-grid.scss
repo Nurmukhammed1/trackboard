@@ -1,0 +1,12 @@
+// Column layout shared by the group header, task rows and the "add task" row,
+// so all of them line up like a table.
+@mixin columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 110px 110px 44px;
+  align-items: center;
+  gap: 12px;
+
+  &.with-list {
+    grid-template-columns: minmax(0, 1fr) 130px 110px 110px 44px;
+  }
+}
