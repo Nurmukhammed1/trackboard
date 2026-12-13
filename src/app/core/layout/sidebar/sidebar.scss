@@ -20,14 +20,9 @@
 }
 
 .logo {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: var(--radius);
-  background: var(--color-primary);
-  color: #fff;
-  font-size: 13px;
+  display: block;
+  width: 28px;
+  height: 28px;
 }
 
 .nav {
