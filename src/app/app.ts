@@ -1,16 +1,10 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
-import { Header } from './core/layout/header/header';
-
-/**
- * Root component: only the page shell (header + router outlet).
- * All real UI lives in features.
- */
+/** Root component. Everything visible is decided by the router (login page or the app shell). */
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Header],
-  templateUrl: './app.html',
-  styleUrl: './app.scss',
+  imports: [RouterOutlet],
+  template: '<router-outlet />',
 })
 export class App {}

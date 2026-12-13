@@ -1,0 +1,31 @@
+<aside class="sidebar">
+  <a class="brand" routerLink="/dashboard">
+    <span class="logo">T</span>
+    <span>trackboard</span>
+  </a>
+
+  <nav class="nav">
+    @for (item of navItems; track item.path) {
+      <a class="nav-item" [routerLink]="item.path" routerLinkActive="active">
+        <app-icon [name]="item.icon" />
+        <span class="nav-label">{{ item.label }}</span>
+        @if (item.path === '/notifications' && notifications.unreadCount() > 0) {
+          <span class="badge">{{ notifications.unreadCount() }}</span>
+        }
+      </a>
+    }
+  </nav>
+
+  @if (auth.user(); as user) {
+    <div class="user">
+      <span class="avatar">{{ initials() }}</span>
+      <span class="user-info">
+        <span class="user-name">{{ user.name }}</span>
+        <span class="user-role">{{ user.role }}</span>
+      </span>
+      <button type="button" class="logout" title="Log out" (click)="auth.logout()">
+        <app-icon name="logout" />
+      </button>
+    </div>
+  }
+</aside>

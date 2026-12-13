@@ -1,5 +1,5 @@
 /**
- * Base URL of the backend REST API.
- * In development it points to json-server (`npm run api`).
+ * Base URL of the REST API.
+ * In development it is json-server started with `npm run api`.
  */
 export const API_BASE_URL = 'http://localhost:3000';
