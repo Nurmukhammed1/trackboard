@@ -1,0 +1,29 @@
+<section class="page">
+  <header class="page-header">
+    <h1>Tasks</h1>
+    @if (store.status() === 'success') {
+      <span class="counter">{{ store.doneCount() }} / {{ store.tasks().length }} done</span>
+    }
+  </header>
+
+  <app-task-form (create)="store.add($event)" />
+
+  @switch (store.status()) {
+    @case ('loading') {
+      <app-loading-spinner label="Loading tasks..." />
+    }
+    @case ('error') {
+      <app-error-message [message]="store.error() ?? 'Unknown error'" (retry)="store.load()" />
+    }
+    @case ('success') {
+      @if (store.error(); as error) {
+        <app-error-message [message]="error" [retryable]="false" />
+      }
+      <app-task-list
+        [tasks]="store.tasks()"
+        (statusChange)="store.changeStatus($event.id, $event.status)"
+        (deleteTask)="store.remove($event)"
+      />
+    }
+  }
+</section>

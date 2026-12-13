@@ -1,0 +1,36 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0 1.5rem;
+  height: 56px;
+  background: #1e293b;
+  color: #fff;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.nav {
+  display: flex;
+  gap: 0.5rem;
+
+  a {
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+
+    &:hover {
+      background: #334155;
+    }
+
+    &.active {
+      background: #3b82f6;
+      color: #fff;
+    }
+  }
+}
+

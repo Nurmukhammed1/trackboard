@@ -1,0 +1,9 @@
+<header class="header">
+  <span class="brand">trackboard</span>
+
+  <nav class="nav">
+    @for (link of navLinks; track link.path) {
+      <a [routerLink]="link.path" routerLinkActive="active">{{ link.label }}</a>
+    }
+  </nav>
+</header>

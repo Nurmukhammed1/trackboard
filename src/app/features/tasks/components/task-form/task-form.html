@@ -1,0 +1,15 @@
+<form class="task-form" [formGroup]="form" (ngSubmit)="submit()">
+  <input type="text" formControlName="title" placeholder="New task title..." />
+
+  <select formControlName="priority">
+    @for (p of priorities; track p) {
+      <option [value]="p">{{ p }}</option>
+    }
+  </select>
+
+  <button type="submit">Add task</button>
+</form>
+
+@if (form.controls.title.touched && form.controls.title.invalid) {
+  <p class="hint">Title is required (at least 3 characters).</p>
+}

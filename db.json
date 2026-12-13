@@ -1,0 +1,61 @@
+{
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Set up Angular project",
+      "status": "in-progress",
+      "priority": "high",
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "title": "Design the feature-based architecture",
+      "status": "done",
+      "priority": "high",
+      "createdAt": "2026-12-02T10:30:00.000Z"
+    },
+    {
+      "id": "3",
+      "title": "Configure routing with lazy loading",
+      "status": "done",
+      "priority": "medium",
+      "createdAt": "2026-12-03T12:00:00.000Z"
+    },
+    {
+      "id": "4",
+      "title": "Implement tasks feature",
+      "status": "in-progress",
+      "priority": "high",
+      "createdAt": "2026-12-05T08:15:00.000Z"
+    },
+    {
+      "id": "5",
+      "title": "Build dashboard with charts",
+      "status": "todo",
+      "priority": "medium",
+      "createdAt": "2026-12-06T14:00:00.000Z"
+    },
+    {
+      "id": "6",
+      "title": "Add notifications",
+      "status": "todo",
+      "priority": "medium",
+      "createdAt": "2026-12-07T16:45:00.000Z"
+    },
+    {
+      "id": "7",
+      "title": "Implement login and profile",
+      "status": "todo",
+      "priority": "low",
+      "createdAt": "2026-12-08T11:20:00.000Z"
+    },
+    {
+      "id": "8",
+      "title": "Write the technical report",
+      "status": "todo",
+      "priority": "high",
+      "createdAt": "2026-12-09T09:00:00.000Z"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
