@@ -1,9 +1,35 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
+import { AuthStore } from '../../../../core/auth/auth-store';
+
+/**
+ * Login page. UI only: validation happens in the form,
+ * the login itself (request, session, redirect) is done by the global AuthStore.
+ */
 @Component({
-  imports: [],
   selector: 'app-login-page',
-  styleUrl: './login-page.scss',
+  imports: [ReactiveFormsModule],
   templateUrl: './login-page.html',
+  styleUrl: './login-page.scss',
 })
-export class LoginPage {}
+export class LoginPage {
+  protected readonly auth = inject(AuthStore);
+
+  protected readonly form = new FormGroup({
+    email: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.email],
+    }),
+    password: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+  });
+
+  protected submit(): void {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+    const { email, password } = this.form.getRawValue();
+    this.auth.login(email, password);
+  }
+}
