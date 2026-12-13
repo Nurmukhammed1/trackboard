@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 
 import { AuthStore } from '../../../../core/auth/auth-store';
 
@@ -9,7 +10,7 @@ import { AuthStore } from '../../../../core/auth/auth-store';
  */
 @Component({
   selector: 'app-login-page',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './login-page.html',
   styleUrl: './login-page.scss',
 })
@@ -23,6 +24,11 @@ export class LoginPage {
     }),
     password: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
   });
+
+  constructor() {
+    // Do not show an error left over from the registration page.
+    this.auth.clearError();
+  }
 
   protected submit(): void {
     if (this.form.invalid) {

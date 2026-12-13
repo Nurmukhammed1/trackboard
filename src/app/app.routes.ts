@@ -9,7 +9,7 @@ import { Shell } from './core/layout/shell/shell';
  */
 export const routes: Routes = [
   {
-    path: 'login',
+    path: 'auth', // /auth/login, /auth/register
     canActivate: [guestGuard],
     loadChildren: () => import('./features/auth/auth.routes').then((m) => m.AUTH_ROUTES),
   },

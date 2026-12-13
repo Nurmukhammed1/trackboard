@@ -15,3 +15,8 @@ export interface User {
 
 /** Fields the user can change on the settings page. */
 export type UserChanges = Partial<Pick<User, 'name' | 'email' | 'role' | 'settings'>>;
+
+/** Settings of a newly registered user: all notifications are on. */
+export const DEFAULT_USER_SETTINGS: UserSettings = {
+  notifications: { 'task-created': true, 'task-completed': true, 'task-deleted': true },
+};

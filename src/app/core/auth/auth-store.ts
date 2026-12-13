@@ -4,13 +4,13 @@ import { Observable, tap } from 'rxjs';
 
 import { LoadStatus } from '../../shared/models/load-status';
 import { User, UserChanges } from '../../shared/models/user.model';
-import { AuthApi, Session } from './auth-api';
+import { AuthApi, Registration, Session } from './auth-api';
 
 const STORAGE_KEY = 'trackboard.session';
 
 interface AuthState {
   session: Session | null;
-  status: LoadStatus; // status of the login request
+  status: LoadStatus; // status of the login / registration request
   error: string | null;
 }
 
@@ -40,26 +40,25 @@ export class AuthStore {
 
   // --- Actions ---
   login(email: string, password: string): void {
-    this.patch({ status: 'loading', error: null });
+    this.startSession(this.api.login(email, password));
+  }
 
-    this.api.login(email, password).subscribe({
-      next: (session) => {
-        writeSession(session);
-        this.patch({ session, status: 'success' });
-        this.router.navigateByUrl('/dashboard');
-      },
-      error: (err: unknown) =>
-        this.patch({
-          status: 'error',
-          error: err instanceof Error ? err.message : 'Could not reach the server.',
-        }),
-    });
+  /** Creates an account and signs the new user in right away. */
+  register(data: Registration): void {
+    this.startSession(this.api.register(data));
+  }
+
+  /** Clears the error of a previous attempt (e.g. when switching between login and registration). */
+  clearError(): void {
+    if (this.status() !== 'loading') {
+      this.patch({ status: 'idle', error: null });
+    }
   }
 
   logout(): void {
     writeSession(null);
     this.state.set({ session: null, status: 'idle', error: null });
-    this.router.navigateByUrl('/login');
+    this.router.navigateByUrl('/auth/login');
   }
 
   /**
@@ -78,6 +77,26 @@ export class AuthStore {
         this.patch({ session: updated });
       }),
     );
+  }
+
+  /** Shared flow of login and registration: loading -> session saved + redirect | error. */
+  private startSession(request: Observable<Session>): void {
+    this.patch({ status: 'loading', error: null });
+
+    request.subscribe({
+      next: (session) => {
+        writeSession(session);
+        this.patch({ session, status: 'success' });
+        this.router.navigateByUrl('/dashboard');
+      },
+      // Errors thrown by AuthApi (wrong password, taken email) are `Error`s with a message for the user;
+      // HTTP failures are HttpErrorResponse objects.
+      error: (err: unknown) =>
+        this.patch({
+          status: 'error',
+          error: err instanceof Error ? err.message : 'Could not reach the server.',
+        }),
+    });
   }
 
   private patch(changes: Partial<AuthState>): void {

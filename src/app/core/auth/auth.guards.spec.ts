@@ -23,9 +23,9 @@ describe('auth guards', () => {
 
   const run = (guard: typeof authGuard) => TestBed.runInInjectionContext(() => guard(route, state));
 
-  it('authGuard redirects guests to /login', () => {
+  it('authGuard redirects guests to /auth/login', () => {
     isAuthenticated.set(false);
-    expect((run(authGuard) as UrlTree).toString()).toBe('/login');
+    expect((run(authGuard) as UrlTree).toString()).toBe('/auth/login');
   });
 
   it('authGuard lets signed-in users in', () => {
