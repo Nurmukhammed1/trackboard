@@ -37,13 +37,8 @@ __screenshots__/
 .settings/
 *.sublime-workspace
 
-# Visual Studio Code: keep only shared project settings
-.vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
-!.vscode/mcp.json
+# Visual Studio Code
+/.vscode
 .history/*
 
 # Local tooling
