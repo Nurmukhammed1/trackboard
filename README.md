@@ -13,7 +13,7 @@ and signal-based state management.
 
 | Module | What you can do |
 |---|---|
-| **Authentication** | Sign in, stay signed in after reload, sign out. Protected routes (guards) |
+| **Authentication** | Create an account, sign in, stay signed in after reload, sign out. Protected routes (guards) |
 | **Tasks** | Lists by area of work (Backend, Frontend, Design, QA, DevOps), tasks grouped by status, inline "Add task", change status, delete, overdue highlighting |
 | **Dashboard** | Totals, completion rate, overdue tasks, charts by status, progress by list, open tasks by priority, upcoming deadlines |
 | **Notifications** | Inbox with unread badge in the sidebar, mark as read, mark all as read. Created automatically by task events |
@@ -60,7 +60,7 @@ npm run api     # REST API on http://localhost:3000
 npm start       # app on http://localhost:4200
 ```
 
-Open http://localhost:4200 and sign in with the demo account:
+Open http://localhost:4200 and create an account (http://localhost:4200/auth/register) or sign in with the demo account:
 
 | Email | Password |
 |---|---|
@@ -136,5 +136,6 @@ Full documentation with diagrams:
 npm test
 ```
 
-16 unit tests cover the tasks store (status transitions, error handling, grouping, filtering,
-notifications), the dashboard statistics and the auth guards.
+24 unit tests cover the tasks store (status transitions, error handling, grouping, filtering,
+notifications), the auth store (login, registration, logout), the password validator,
+the dashboard statistics and the auth guards.

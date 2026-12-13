@@ -26,7 +26,7 @@ independent feature module:
 
 | Required module | Feature | What it does |
 |---|---|---|
-| User authentication and profile management | `auth`, `settings` | Login with validation and an error state; session kept across reloads; editing the profile (name, email, role) |
+| User authentication and profile management | `auth`, `settings` | Registration (unique email, password confirmation) and login with validation and error states; session kept across reloads; editing the profile (name, email, role) |
 | Dashboard and analytics | `dashboard` | Key numbers: total, completed, in progress, overdue tasks, completion rate |
 | Project or task management | `tasks` | Lists (Backend, Frontend, ...), tasks grouped by status, inline creation, changing status, deleting |
 | Data visualization | `dashboard` + `shared/ui` | Donut chart (tasks by status), bar charts (progress by list, open tasks by priority) |
@@ -91,10 +91,10 @@ Everything inside the feature (pages, child routes, services) stays private.
 
 | Component / service | Layer | Responsibility |
 |---|---|---|
-| `App` | root | Only a `<router-outlet>`; the router decides between the login page and the shell |
+| `App` | root | Only a `<router-outlet>`; the router decides between the auth pages and the shell |
 | `Shell`, `Sidebar` | core | Page frame and navigation; show the current user and the unread-notification badge |
-| `AuthApi` / `AuthStore` | core | Login request / session state, logout, profile update, persistence in `localStorage` |
-| `authGuard`, `guestGuard` | core | Keep guests out of the app and signed-in users away from `/login` |
+| `AuthApi` / `AuthStore` | core | Login and registration requests / session state, logout, profile update, persistence in `localStorage` |
+| `authGuard`, `guestGuard` | core | Keep guests out of the app and signed-in users away from `/auth/login` and `/auth/register` |
 | `authInterceptor` | core | Adds the `Authorization` header to every request |
 | `latencyInterceptor` | core | Delays responses in development so loading states are visible |
 | `NotificationsApi` / `NotificationStore` | core | Global notification state; `notify()` is the entry point for every feature |
@@ -124,7 +124,7 @@ that each feature becomes its own chunk:
 | dashboard-routes | 11.6 kB |
 | settings-routes | 6.1 kB |
 | notifications-routes | 4.2 kB |
-| auth-routes | 3.5 kB |
+| auth-routes | 8.8 kB |
 
 **Core / Shared layers.** These are described in section 3.1. `core` holds singletons and
 infrastructure, `shared` holds stateless reusable building blocks.
@@ -251,9 +251,11 @@ the application grows:
 5. **Layer rules are conventions only.** Nothing prevents a developer from importing one feature into
    another. *Mitigation:* enforce the rules with lint rules (`eslint-plugin-boundaries`) or an Nx
    workspace with module-boundary tags.
-6. **Mock authentication.** json-server cannot verify passwords, so `AuthApi` checks them on the client.
+6. **Mock authentication.** json-server cannot verify passwords, so `AuthApi` checks them on the client and
+   new passwords are stored as plain text in `db.json`.
    This is acceptable for a prototype but insecure in production. The design limits the impact: only
-   `AuthApi.login()` has to change to a `POST /auth/login` returning a JWT.
+   `AuthApi.login()` and `AuthApi.register()` have to change to `POST /auth/login` and
+   `POST /auth/register` returning a JWT.
 7. **Pessimistic updates feel slow on a real network.** *Mitigation:* optimistic updates with rollback.
    This is a local change inside the store actions; components are not affected.
 8. **Hand-written charts.** The SVG/CSS charts are light and fully controlled, but they lack axes,
@@ -311,13 +313,14 @@ these would require a separate library decision.
   sorting) with zero backend code. The app is written against REST URLs, so a real backend can replace
   it by changing `API_BASE_URL`. Demo data is stored in `db.seed.json` and copied to `db.json`, so the
   repository stays clean while the app is used.
-* **Reactive forms** for login, settings and inline task creation. They give typed values and
+* **Reactive forms** for login, registration (with a cross-field password validator), settings and inline task creation. They give typed values and
   validators, and the validation logic lives in the TypeScript class rather than in the template.
 * **No UI component library.** The ClickUp-like design is strict and simple, so a small set of global
   CSS variables (design tokens) and a few shared components were enough. This kept the bundle small and
   the code easy to read for the defense.
-* **Unit tests where the logic is.** 16 tests with Vitest cover what can break: the tasks store (status
-  transitions, error handling, grouping, filtering, notifications), the dashboard statistics (pure
+* **Unit tests where the logic is.** 24 tests with Vitest cover what can break: the tasks store (status
+  transitions, error handling, grouping, filtering, notifications), the auth store (login,
+  registration, logout), the password-confirmation validator, the dashboard statistics (pure
   functions) and the auth guards. Presentational components contain no logic, so they need no tests.
 
 ## 9. Conclusion

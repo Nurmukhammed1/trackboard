@@ -15,7 +15,7 @@ flowchart TB
     end
 
     subgraph FEATURES["features/ — independent, lazy-loaded"]
-        F_AUTH["auth<br/>login"]
+        F_AUTH["auth<br/>login, registration"]
         F_DASH["dashboard<br/>analytics + charts"]
         F_TASKS["tasks<br/>lists, task management"]
         F_NOTIF["notifications<br/>inbox"]
@@ -57,7 +57,7 @@ flowchart TB
 ```
 src/app/
 ├── app.config.ts            Root providers: router, HttpClient + interceptors
-├── app.routes.ts            Top-level routes: /login + Shell with lazy features
+├── app.routes.ts            Top-level routes: /auth (login, register) + Shell with lazy features
 ├── app.ts                   Root component (only <router-outlet>)
 │
 ├── core/                    Singletons used by the whole app (providedIn: 'root')
@@ -72,7 +72,7 @@ src/app/
 │   └── ui/                  Icon, LoadingSpinner, ErrorMessage, DonutChart, BarChart
 │
 └── features/                Functional modules, each one lazy-loaded
-    ├── auth/                Login page
+    ├── auth/                Login and registration pages
     ├── dashboard/           Statistics, charts, upcoming deadlines
     ├── tasks/               ClickUp-style lists, tasks grouped by status
     ├── notifications/       Inbox
