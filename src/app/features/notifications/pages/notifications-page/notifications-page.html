@@ -1,1 +1,37 @@
-<p>notifications-page works!</p>
+<header class="page-header">
+  <h1>Inbox</h1>
+  <button
+    type="button"
+    class="btn"
+    [disabled]="store.unreadCount() === 0"
+    (click)="store.markAllAsRead()"
+  >
+    Mark all as read
+  </button>
+</header>
+
+<div class="page-body">
+  @switch (store.status()) {
+    @case ('loading') {
+      <app-loading-spinner label="Loading notifications..." />
+    }
+    @case ('error') {
+      <app-error-message [message]="store.error() ?? 'Unknown error'" (retry)="store.load()" />
+    }
+    @case ('success') {
+      @if (store.items().length === 0) {
+        <p class="muted">You have no notifications yet.</p>
+      } @else {
+        <p class="summary muted">{{ store.unreadCount() }} unread</p>
+        <div class="card list">
+          @for (notification of store.items(); track notification.id) {
+            <app-notification-item
+              [notification]="notification"
+              (markAsRead)="store.markAsRead($event)"
+            />
+          }
+        </div>
+      }
+    }
+  }
+</div>
