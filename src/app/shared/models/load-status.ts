@@ -1,5 +1,6 @@
 /**
  * Lifecycle of any asynchronous request.
- * Every feature store uses this, so the UI handles all async data the same way.
+ * Every store uses this type, so the UI handles async data the same way everywhere:
+ * idle -> loading -> success | error
  */
 export type LoadStatus = 'idle' | 'loading' | 'success' | 'error';
