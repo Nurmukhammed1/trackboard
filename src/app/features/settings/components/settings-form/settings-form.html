@@ -1,0 +1,52 @@
+<form [formGroup]="form" (ngSubmit)="submit()" (input)="edited.emit()" (change)="edited.emit()">
+  <section class="card section">
+    <div class="section-head">
+      <h2>Profile</h2>
+      <p class="muted">Your name and contact information.</p>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="name">Full name</label>
+        <input id="name" class="input" formControlName="name" />
+        @if (form.controls.name.touched && form.controls.name.invalid) {
+          <span class="field-error">Name is required.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" class="input" type="email" formControlName="email" />
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <span class="field-error">Enter a valid email.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="role">Role</label>
+        <input id="role" class="input" formControlName="role" />
+      </div>
+    </div>
+  </section>
+
+  <section class="card section" formGroupName="notifications">
+    <div class="section-head">
+      <h2>Notifications</h2>
+      <p class="muted">Choose which events appear in your inbox.</p>
+    </div>
+
+    @for (type of notificationTypes; track type) {
+      <label class="toggle-row">
+        <input type="checkbox" [formControlName]="type" />
+        <span>{{ notificationLabels[type] }}</span>
+      </label>
+    }
+  </section>
+
+  <div class="actions">
+    <button type="submit" class="btn btn-primary" [disabled]="saving()">
+      {{ saving() ? 'Saving...' : 'Save changes' }}
+    </button>
+    <ng-content />
+  </div>
+</form>
